@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین حساب اندازه کابل پمپ شناور</title>
+
+  <style>
+    body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+            text-align: right;
+            box-sizing: border-box;
+            color: #333;
+        }
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="number"],
+        select {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+        input[type="number"]:focus,
+        select:focus {
+            border-color: #6c757d; /* Grey */
+            outline: none;
+            box-shadow: 0 0 5px rgba(108, 117, 125, 0.2);
+        }
+        .unit-label {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 0.9em;
+            color: #777;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 30px;
+        }
+        button:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        .results {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px dashed #e0e0e0;
+            display: none; /* Hidden by default */
+        }
+        .results h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .result-item {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 5px solid #6c757d;
+        }
+        .result-item strong {
+            color: #5a6268;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .result-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        .result-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+        .error-message {
+            color: #dc3545;
+            margin-top: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            display: none;
+        }
+        .note {
+            font-size: 0.9em;
+            color: #555;
+            text-align: justify;
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+  </style>
+
+  
+</head>
+<body>
+  <div class="container">
+        <h2>ماشین حساب اندازه کابل پمپ شناور</h2>
+        <p style="text-align: center; color: #666; font-size: 0.95em;">
+            سایز مناسب کابل برق برای پمپ شناور را جهت جلوگیری از افت ولتاژ انتخاب کنید.
+        </p>
+
+        <div class="form-group">
+            <label for="pumpPowerHP">1. توان پمپ:</label>
+            <input type="number" id="pumpPowerHP" min="0.25" step="0.25" placeholder="مثال: 1.5">
+            <span class="unit-label">اسب بخار (HP)</span>
+            <small>توان نامی موتور پمپ.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="voltagePump">2. ولتاژ تغذیه پمپ:</label>
+            <select id="voltagePump">
+                <option value="220">220 ولت (تک فاز)</option>
+                <option value="380">380 ولت (سه فاز)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="cableLength">3. طول کابل مورد نیاز:</label>
+            <input type="number" id="cableLength" min="1" step="1" placeholder="مثال: 50">
+            <span class="unit-label">متر (m)</span>
+            <small>طول کابل از تابلو برق تا پمپ. شامل طول عمودی چاه و هر طول افقی.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="currentAmpere">4. جریان نامی پمپ (اختیاری):</label>
+            <input type="number" id="currentAmpere" min="0.1" step="0.1" placeholder="مثال: 8">
+            <span class="unit-label">آمپر (A)</span>
+            <small>اگر جریان پمپ را می‌دانید، وارد کنید (معمولاً در پلاک پمپ). در غیر این صورت محاسبه می‌شود.</small>
+        </div>
+        
+        <button onclick="calculateCableSize()">محاسبه سایز کابل</button>
+
+        <p class="error-message" id="errorMessage">لطفاً تمامی فیلدهای الزامی را با اعداد مثبت و معتبر پر کنید.</p>
+
+        <div class="results" id="results">
+            <h3>نتایج محاسبه:</h3>
+
+            <div class="result-item">
+                <strong>جریان تقریبی پمپ:</strong>
+                <span id="outputPumpCurrent" class="result-value"></span>
+                <div class="result-description">جریان الکتریکی که پمپ از شبکه می‌کشد.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>اندازه کابل پیشنهادی (سطح مقطع):</strong>
+                <span id="outputCableSize" class="result-value"></span>
+                <div class="result-description">حداقل سایز کابل مورد نیاز برای جلوگیری از افت ولتاژ زیاد.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>افت ولتاژ تقریبی:</strong>
+                <span id="outputVoltageDrop" class="result-value"></span>
+                <div class="result-description">میزان افت ولتاژ در انتهای خط کابل.</div>
+            </div>
+
+            <div class="result-item">
+                <strong>درصد افت ولتاژ:</strong>
+                <span id="outputVoltageDropPercent" class="result-value"></span>
+                <div class="result-description">این مقدار باید زیر 3% باشد تا پمپ بهینه کار کند.</div>
+            </div>
+
+            <div class="note">
+                <p><strong>نکات مهم:</strong></p>
+                <ul>
+                    <li>**افت ولتاژ:** افت ولتاژ بیش از 3% می‌تواند باعث کاهش راندمان پمپ، گرم شدن بیش از حد موتور و کاهش عمر آن شود.</li>
+                    <li>**مقاومت کابل:** مقاومت کابل بر اساس مس (Cu) و در دمای 20 درجه سانتیگراد محاسبه شده است. کابل‌های آلومینیومی مقاومت بالاتری دارند و باید سایز بزرگتری انتخاب شود.</li>
+                    <li>**ضریب توان (Power Factor):** برای پمپ‌های تک فاز، ضریب توان حدود 0.85-0.9 و برای سه فاز حدود 0.8-0.85 در نظر گرفته شده است.</li>
+                    <li>**استانداردها:** این محاسبه یک تخمین است. همیشه به استانداردهای محلی سیم‌کشی (مانند NEC یا IEC) و توصیه‌های سازنده پمپ مراجعه کنید.</li>
+                    <li>**نصب:** حتماً از کابل‌های مخصوص پمپ شناور و اتصالات ضد آب مناسب استفاده کنید.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+  <script>
+    function calculateCableSize() {
+            const pumpPowerHP = parseFloat(document.getElementById('pumpPowerHP').value);
+            const voltagePump = parseFloat(document.getElementById('voltagePump').value);
+            const cableLength = parseFloat(document.getElementById('cableLength').value);
+            let currentAmpere = parseFloat(document.getElementById('currentAmpere').value);
+
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.style.display = 'none';
+
+            if (isNaN(pumpPowerHP) || pumpPowerHP <= 0 || isNaN(voltagePump) || voltagePump <= 0 ||
+                isNaN(cableLength) || cableLength <= 0) {
+                errorMessage.textContent = "لطفاً تمامی فیلدهای الزامی را با اعداد مثبت و معتبر پر کنید.";
+                errorMessage.style.display = 'block';
+                document.getElementById('results').style.display = 'none';
+                return;
+            }
+
+            // Constants
+            const HP_TO_KW = 0.7457; // 1 HP = 0.7457 kW
+            const powerFactorSinglePhase = 0.85; // Typical for single-phase motors
+            const powerFactorThreePhase = 0.8; // Typical for three-phase motors
+            const maxVoltageDropPercent = 3; // Recommended maximum voltage drop
+
+            // Calculate current if not provided
+            let calculatedCurrent;
+            if (isNaN(currentAmpere) || currentAmpere <= 0) {
+                const pumpPowerKW = pumpPowerHP * HP_TO_KW;
+                if (voltagePump === 220) { // Single Phase
+                    calculatedCurrent = (pumpPowerKW * 1000) / (voltagePump * powerFactorSinglePhase);
+                } else { // Three Phase
+                    calculatedCurrent = (pumpPowerKW * 1000) / (Math.sqrt(3) * voltagePump * powerFactorThreePhase);
+                }
+                currentAmpere = calculatedCurrent;
+            } else {
+                calculatedCurrent = currentAmpere; // Use user-provided current
+            }
+
+            // Approximate Resistance per meter for common copper cable sizes (milli-ohms/meter at 20C)
+            // Values are approximate for PVC insulated, multi-strand copper cable
+            const cableResistancesPerMeter = {
+                // mm^2 : mOhm/meter
+                0.75: 25.0, // Used to be 0.75 for very small loads, less common for pumps
+                1.0: 18.1,
+                1.5: 12.1,
+                2.5: 7.41,
+                4.0: 4.61,
+                6.0: 3.08,
+                10.0: 1.83,
+                16.0: 1.15,
+                25.0: 0.727,
+                35.0: 0.524,
+                50.0: 0.387
+            };
+
+            let recommendedCableSizeMM2 = 0;
+            let minVoltageDrop = Infinity;
+            let actualVoltageDropVolts = 0;
+            let actualVoltageDropPercent = 0;
+
+            for (const size in cableResistancesPerMeter) {
+                const resistancePerMeter = cableResistancesPerMeter[size] / 1000; // Convert to Ohms/meter
+                
+                let voltageDrop;
+                if (voltagePump === 220) { // Single Phase
+                    voltageDrop = 2 * calculatedCurrent * resistancePerMeter * cableLength;
+                } else { // Three Phase
+                    voltageDrop = Math.sqrt(3) * calculatedCurrent * resistancePerMeter * cableLength;
+                }
+                
+                const dropPercent = (voltageDrop / voltagePump) * 100;
+
+                if (dropPercent <= maxVoltageDropPercent && dropPercent < minVoltageDrop) {
+                    minVoltageDrop = dropPercent;
+                    recommendedCableSizeMM2 = parseFloat(size);
+                    actualVoltageDropVolts = voltageDrop;
+                    actualVoltageDropPercent = dropPercent;
+                    // If we found a suitable size, we can stop early if we want the smallest
+                    // Or continue to find the absolute best fit within the limit
+                }
+                // If no suitable size is found within the limit, the largest one in the table will be selected if it's the closest,
+                // or we'll indicate that a larger cable is needed.
+                if (dropPercent <= minVoltageDrop) { // Pick smallest cable that meets requirement, or closest if none meet
+                    minVoltageDrop = dropPercent;
+                    recommendedCableSizeMM2 = parseFloat(size);
+                    actualVoltageDropVolts = voltageDrop;
+                    actualVoltageDropPercent = dropPercent;
+                }
+            }
+
+            let cableSizeOutput = "";
+            if (recommendedCableSizeMM2 === 0) {
+                cableSizeOutput = "نیاز به کابل با سایز بزرگتر از جدول موجود است. با متخصص برق مشورت کنید.";
+            } else {
+                cableSizeOutput = `${recommendedCableSizeMM2} میلی‌متر مربع`;
+                // Check if the actual drop percent is still too high for the largest available cable
+                if (actualVoltageDropPercent > maxVoltageDropPercent) {
+                     cableSizeOutput += ` (توجه: حتی با این سایز، افت ولتاژ بالا است. نیاز به کابل بزرگتر یا بررسی مجدد)`;
+                }
+            }
+
+
+            // Display results
+            document.getElementById('outputPumpCurrent').textContent = `${calculatedCurrent.toFixed(2)} آمپر`;
+            document.getElementById('outputCableSize').textContent = cableSizeOutput;
+            document.getElementById('outputVoltageDrop').textContent = `${actualVoltageDropVolts.toFixed(2)} ولت`;
+            document.getElementById('outputVoltageDropPercent').textContent = `${actualVoltageDropPercent.toFixed(2)} %`;
+
+            document.getElementById('results').style.display = 'block';
+        }
+  </script>
+</body>
+</html>
